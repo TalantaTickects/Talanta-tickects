@@ -1,637 +1,271 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Talanta Tickets | Bayern Munich vs Ajax</title>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ef0107">
+<title>Arsenal Emirates Stadium | Visitor Guide & Tour Enquiries</title>
 <style>
+:root{--red:#ef0107;--dark:#151515;--cream:#f7f5f0;--muted:#666;--white:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6fa;color:#172033}
-header{background:#071b38;color:white;text-align:center;padding:22px 12px}
-header h1{color:#29d391;font-size:27px}
-nav{background:#102c50;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
-nav a{color:white;text-decoration:none;margin:8px;font-weight:bold}
-.hero{
-background:linear-gradient(90deg,rgba(7,27,56,.85),rgba(7,27,56,.4)),url("stadium-exterior.jpg") center/cover;
-color:white;text-align:center;padding:85px 20px
-}
-.hero h2{font-size:36px}
-.btn{display:inline-block;background:#19b979;color:white;padding:13px 20px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-section{padding:35px 18px;text-align:center}
-.ticket,.booking,.seat-panel{
-background:white;padding:24px;border-radius:13px;
-box-shadow:0 3px 12px #0001;max-width:900px;margin:20px auto
-}
-.price{color:#079b68;font-size:25px;font-weight:bold}
-.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;max-width:1050px;margin:25px auto}
-.gallery img{width:100%;height:240px;object-fit:cover;border-radius:12px}
-.note{background:#fff4d6;padding:14px;border-radius:8px;margin:15px auto;max-width:750px;line-height:1.6}
-.booking{max-width:600px;text-align:left}
-label{display:block;margin:14px 0 6px;font-weight:bold}
-input,select{width:100%;padding:13px;margin:5px 0 10px;border:1px solid #ccc;border-radius:7px;font-size:16px}
-.booking button{width:100%;margin-top:14px}
-.seat-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;max-width:550px;margin:20px auto}
-.seat{border:0;border-radius:6px;background:#4f86e8;color:white;padding:11px 2px;cursor:pointer;font-size:12px}
-.seat.taken{background:#c6ccd5;color:#596273;cursor:not-allowed}
-.seat.selected{background:#d71920}
-.pitch{max-width:460px;margin:20px auto;padding:30px;border:2px solid #83c99c;border-radius:12px;background:#e8f5eb;color:#176b43}
-.page-controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin:20px auto}
-.page-controls button{width:auto;margin:0}
-#pageInfo{font-weight:bold}
-#result{padding:12px;border-radius:8px;overflow-wrap:anywhere;line-height:1.6}
-#result:empty{display:none}
-#ticketsResult{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin:20px auto}
-.ticket-card{background:white;border:1px solid #ddd;border-radius:12px;padding:18px;overflow-wrap:anywhere}
-.qr-code{display:flex;justify-content:center;margin:15px auto}
-footer{background:#071b38;color:white;text-align:center;padding:24px}
-@media(max-width:600px){
-nav a{display:inline-block;margin:6px;font-size:13px}
-.hero h2{font-size:28px}
-.gallery img{height:210px}
-.seat-grid{gap:5px}
-.seat{padding:10px 1px;font-size:11px}
-}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--dark);background:#fff;line-height:1.55}
+a{color:inherit}
+.top-note{background:#151515;color:#fff;text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.04em}
+header{background:#fff;position:sticky;top:0;z-index:10;border-bottom:1px solid #e8e8e8}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:15px 22px;gap:18px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:900;letter-spacing:.02em}
+.brand-mark{width:42px;height:42px;background:var(--red);color:#fff;display:grid;place-items:center;border-radius:50%;font-size:21px}
+.brand small{display:block;font-size:10px;color:#777;letter-spacing:.14em;font-weight:700}
+nav{display:flex;gap:24px;align-items:center}
+nav a{text-decoration:none;font-weight:700;font-size:13px}
+nav a:hover{color:var(--red)}
+.nav-cta,.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;border:0;padding:13px 20px;font-weight:800;cursor:pointer;border-radius:2px}
+.nav-cta:hover,.btn:hover{background:#c90005}
+.menu{display:none;background:none;border:0;font-size:25px}
+.hero{min-height:510px;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.24)),url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1900&q=85') center/cover;display:flex;align-items:center;color:#fff}
+.hero-inner{max-width:1180px;width:100%;margin:auto;padding:75px 22px}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#ffb5b7}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;max-width:720px;margin:15px 0 20px;letter-spacing:-.04em}
+.hero p{max-width:570px;font-size:18px;color:#f0f0f0}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn.secondary{background:transparent;border:1px solid #fff}
+section{padding:76px 22px}
+.wrap{max-width:1120px;margin:auto}
+.section-kicker{color:var(--red);font-weight:900;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:10px 0 16px;letter-spacing:-.03em}
+.lead{font-size:17px;color:#555;max-width:720px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+.card{background:#fff;border:1px solid #e6e6e6}
+.card img{width:100%;height:205px;object-fit:cover;display:block}
+.card-body{padding:22px}
+.card h3{font-size:21px;margin:0 0 8px}
+.card p{color:#5e5e5e;margin:0 0 16px}
+.card a{color:var(--red);font-weight:800;text-decoration:none}
+.booking-section{background:var(--cream)}
+.booking-grid{display:grid;grid-template-columns:1fr .9fr;gap:36px;align-items:start;margin-top:32px}
+.booking-panel{background:#fff;padding:28px;border:1px solid #e5e1d8;box-shadow:0 10px 35px #0000000a}
+.booking-panel h3{margin:0 0 18px;font-size:23px}
+label{display:block;font-weight:800;font-size:13px;margin:15px 0 6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #ccc;background:#fff;border-radius:2px;font:inherit}
+.ticket-row{display:grid;grid-template-columns:1fr 95px;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.ticket-row strong{display:block}
+.ticket-row small{color:#777}
+.ticket-row input{padding:10px}
+.note{font-size:12px;color:#666}
+.summary{background:#171717;color:#fff;padding:28px;position:sticky;top:95px}
+.summary h3{margin:0 0 10px;font-size:23px}
+.summary p{color:#ccc}
+.summary ul{padding-left:18px;color:#eee}
+.summary .btn{width:100%;text-align:center;margin-top:12px}
+.languages{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.languages span{background:#f1f1f1;padding:9px 13px;font-size:13px;font-weight:700}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.info{border-top:4px solid var(--red);padding:20px;background:#f7f7f7}
+.info h3{margin:0 0 8px}
+.info p{color:#555;margin:0}
+.callout{background:#181818;color:#fff;padding:42px;margin-top:38px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.callout h2{margin:0;font-size:32px}
+.callout p{color:#ccc;margin:8px 0 0}
+footer{background:#111;color:#fff;padding:45px 22px 22px}
+.footer-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer p,footer a{color:#bbb;font-size:13px}
+footer a{margin-right:15px}
+.disclaimer{border-top:1px solid #333;margin-top:30px;padding-top:18px;color:#aaa;font-size:11px}
+#result{display:none;margin-top:16px;padding:15px;background:#f0f7ee;border-left:4px solid #39843b;color:#1b4e20}
+@media(max-width:800px){nav{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid #ddd}nav.open{display:flex}.menu{display:block}.nav-cta{display:none}.cards{grid-template-columns:1fr}.booking-grid{grid-template-columns:1fr}.summary{position:static}.info-grid{grid-template-columns:1fr}.hero{min-height:470px}.callout{display:block}.callout .btn{margin-top:20px}}
 </style>
 </head>
-
 <body>
-
+<div class="top-note">VISITOR INFORMATION • EMIRATES STADIUM • LONDON</div>
 <header>
-<h1>⚽ TALANTA TICKETS</h1>
-<p>Your Game. Your Ticket. Your Experience.</p>
+  <div class="nav">
+    <a class="brand" href="#">
+      <span class="brand-mark">E</span>
+      <span>ARSENAL EMIRATES STADIUM<small>VISITOR GUIDE</small></span>
+    </a>
+    <button class="menu" aria-label="Open menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+    <nav>
+      <a href="#experiences">Experiences</a>
+      <a href="#audio">Audio tour</a>
+      <a href="#booking">Enquire</a>
+      <a href="#visitor-info">Visitor information</a>
+    </nav>
+    <a class="nav-cta" href="#booking">PLAN YOUR VISIT</a>
+  </div>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#gallery">Gallery</a>
-<a href="#match">Match</a>
-<a href="#seats">Seats</a>
-<a href="#booking">Book Tickets</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="hero" id="home">
-<h2>BAYERN MUNICH VS AJAX</h2>
-<p>Tuesday, 5 January 2027 · Kick-off 20:15</p>
-<p>Raila Odinga International Stadium, Nairobi</p>
-<p class="price">Tickets from KSh 2,500</p>
-<a href="#seats" class="btn">Choose Your Seats</a>
-</div>
-
-<section id="gallery">
-<h2>🏟️ Our Stadium Gallery</h2>
-<p>Explore our stadium.</p>
-<div class="gallery">
-<img src="stadium-exterior.jpg" alt="Stadium exterior">
-<img src="stadium-interior.png" alt="Stadium interior">
-<img src="stadium-seating.png" alt="Stadium seating">
-</div>
+<main>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Discover the home of Arsenal</div>
+    <h1>STEP INSIDE<br>EMIRATES STADIUM</h1>
+    <p>Explore the stadium, discover its stories and plan a memorable visit to one of London's best-known football grounds.</p>
+    <div class="hero-actions">
+      <a class="btn" href="#booking">PLAN A VISIT</a>
+      <a class="btn secondary" href="#experiences">EXPLORE EXPERIENCES</a>
+    </div>
+  </div>
 </section>
 
-<section id="match">
-<h2>⚽ Upcoming Match</h2>
-<div class="ticket">
-<h3>Bayern Munich vs Ajax</h3>
-<p>📅 Tuesday, 5 January 2027 · 20:15</p>
-<p>📍 Raila Odinga International Stadium, Nairobi</p>
-<p class="price">VIP: KSh 5,000</p>
-<p class="price">Regular: KSh 2,500</p>
-<a href="#seats" class="btn">Book Now</a>
-</div>
-<div class="note">
-Seat numbers are provisional. Confirm the actual stadium seating plan and ticket inventory before selling.
-</div>
+<section id="experiences">
+  <div class="wrap">
+    <div class="section-kicker">Discover the stadium</div>
+    <h2>Make your visit memorable</h2>
+    <p class="lead">Explore visitor experiences and learn more about the stadium's history. Availability, access and tour routes can vary on matchdays and event days.</p>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=900&q=80" alt="Football stadium interior">
+        <div class="card-body"><h3>Stadium tour</h3><p>Discover the stadium and its behind-the-scenes spaces through a guided or self-guided visit, where available.</p><a href="#booking">Enquire about a visit →</a></div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=900&q=80" alt="Football memorabilia">
+        <div class="card-body"><h3>Club history</h3><p>Explore stories, memorable moments and the history connected with Arsenal and its home ground.</p><a href="#visitor-info">Visitor information →</a></div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=900&q=80" alt="Football pitch">
+        <div class="card-body"><h3>Visitor experience</h3><p>Plan ahead, check the latest visitor arrangements and make the most of your time in North London.</p><a href="#booking">Plan your visit →</a></div>
+      </article>
+    </div>
+  </div>
 </section>
 
-<section id="seats">
-<h2>🎟️ Choose Your Seats</h2>
-
-<div class="seat-panel">
-<h3>Choose Ticket Category</h3>
-
-<select id="ticketType">
-<option value="VIP">VIP - KSh 5,000</option>
-<option value="Regular" selected>Regular - KSh 2,500</option>
-</select>
-
-<p>🔵 Available　🔴 Selected　⚪ Unavailable</p>
-
-<div class="pitch">⚽ PLAYING FIELD ⚽</div>
-
-<p id="seatLoading">Loading live seat availability...</p>
-
-<div id="seatGrid" class="seat-grid"></div>
-
-<div class="page-controls">
-<button type="button" class="btn" id="previousPage">Previous</button>
-<span id="pageInfo">Page 1 of 50</span>
-<button type="button" class="btn" id="nextPage">Next</button>
-</div>
-
-<p id="seatSummary">Selected seats: None</p>
-<p id="totalSummary">Total: KSh 0</p>
-</div>
+<section id="audio" style="background:#f5f5f5">
+  <div class="wrap">
+    <div class="section-kicker">Explore at your own pace</div>
+    <h2>Audio tour information</h2>
+    <p class="lead">Audio-guide language availability is subject to the experience provider and the date of your visit. Ask before booking to confirm which languages are currently offered.</p>
+    <div class="languages" aria-label="Language options">
+      <span>English</span><span>French</span><span>German</span><span>Spanish</span><span>Italian</span><span>Japanese</span><span>Mandarin</span>
+    </div>
+  </div>
 </section>
 
-<section id="booking">
-<h2>Book Your Tickets</h2>
-
-<div class="booking">
-<form id="bookingForm">
-
-<label for="customer">Your full name</label>
-<input type="text" id="customer" placeholder="Enter your name" maxlength="100" required>
-
-<label for="phone">M-Pesa phone number</label>
-<input type="tel" id="phone" placeholder="07XXXXXXXX" required>
-
-<label for="selectedSeats">Selected seat numbers</label>
-<input type="text" id="selectedSeats" placeholder="Choose seats above" readonly required>
-
-<p id="bookingTotal">Total: KSh 0</p>
-
-<button type="submit" class="btn" id="submitButton">
-Book and Pay with M-Pesa
-</button>
-
-</form>
-
-<p id="result" role="status" aria-live="polite"></p>
-</div>
-
-<div id="ticketsSection" style="display:none;padding:20px">
-<h2>🎟️ Your Talanta Tickets</h2>
-<p>Keep your ticket QR codes for entry.</p>
-<div id="ticketsResult"></div>
-</div>
+<section class="booking-section" id="booking">
+  <div class="wrap">
+    <div class="section-kicker">Start planning</div>
+    <h2>Visitor booking enquiry</h2>
+    <p class="lead">Choose the visitor numbers and preferred date below. This form prepares an enquiry only; it does not reserve admission or take payment.</p>
+    <div class="booking-grid">
+      <form class="booking-panel" id="enquiryForm">
+        <h3>Your visit details</h3>
+        <label for="visitDate">Preferred visit date</label>
+        <input id="visitDate" type="date" required>
+        <label for="experience">Experience</label>
+        <select id="experience" required>
+          <option value="">Choose an experience</option>
+          <option>Stadium tour</option>
+          <option>Audio-guided visit (subject to availability)</option>
+          <option>Group visit enquiry</option>
+        </select>
+        <label>Visitor numbers</label>
+        <div class="ticket-row"><div><strong>Adult</strong><small>Adult visitor</small></div><input aria-label="Adult quantity" id="adult" type="number" min="0" max="20" value="1"></div>
+        <div class="ticket-row"><div><strong>Concession</strong><small>Concession eligibility must be confirmed</small></div><input aria-label="Concession quantity" id="concession" type="number" min="0" max="20" value="0"></div>
+        <div class="ticket-row"><div><strong>Child</strong><small>Child visitor</small></div><input aria-label="Child quantity" id="child" type="number" min="0" max="20" value="0"></div>
+        <div class="ticket-row"><div><strong>Infant</strong><small>Infant visitor</small></div><input aria-label="Infant quantity" id="infant" type="number" min="0" max="20" value="0"></div>
+        <label for="name">Your name</label><input id="name" type="text" maxlength="100" required placeholder="Full name">
+        <label for="email">Email address</label><input id="email" type="email" required placeholder="you@example.com">
+        <label for="message">Additional requests (optional)</label><textarea id="message" rows="3" placeholder="Preferred time, accessibility questions or group details"></textarea>
+        <p class="note">No ticket price or availability is confirmed by submitting this form. Please verify all details with the official stadium tour provider before making travel arrangements.</p>
+        <button class="btn" type="submit">PREPARE ENQUIRY</button>
+        <div id="result" role="status"></div>
+      </form>
+      <aside class="summary">
+        <h3>Before you visit</h3>
+        <p>Please check the latest official information before travelling.</p>
+        <ul>
+          <li>Tour routes and access may change on matchdays or event days.</li>
+          <li>Arrive at the time stated on your confirmed booking.</li>
+          <li>Check accessibility arrangements in advance.</li>
+          <li>Confirm age bands, concessions and infant admission rules with the provider.</li>
+          <li>Prices and availability must be confirmed before purchase.</li>
+        </ul>
+        <a class="btn" href="https://www.arsenal.com/emirates-stadium-tours" target="_blank" rel="noopener">CHECK OFFICIAL TOUR INFORMATION</a>
+        <p class="note" style="color:#bbb;margin-top:15px">The link above is to Arsenal's website. Official ticket sales and availability are controlled by the relevant official provider.</p>
+      </aside>
+    </div>
+  </div>
 </section>
 
-<section id="contact">
-<h2>Contact Talanta Tickets</h2>
-<p>Need help with your booking? Contact our team.</p>
+<section id="visitor-info">
+  <div class="wrap">
+    <div class="section-kicker">Useful information</div>
+    <h2>Know before you go</h2>
+    <div class="info-grid">
+      <div class="info"><h3>Location</h3><p>Emirates Stadium, Hornsey Road, London, N7 7AJ, United Kingdom.</p></div>
+      <div class="info"><h3>Opening times</h3><p>Tour schedules can vary. Check the official website for the date-specific opening times before travelling.</p></div>
+      <div class="info"><h3>Getting there</h3><p>Plan your route to the stadium in advance and allow extra time for busy matchdays and events.</p></div>
+    </div>
+    <div class="callout">
+      <div><h2>Ready to plan your visit?</h2><p>Check official availability and visitor guidance before purchasing tickets.</p></div>
+      <a class="btn" href="https://www.arsenal.com/emirates-stadium-tours" target="_blank" rel="noopener">OFFICIAL TOUR WEBSITE</a>
+    </div>
+  </div>
 </section>
+</main>
 
 <footer>
-<p>© 2026 Talanta Tickets · All Rights Reserved.</p>
+  <div class="footer-inner">
+    <div><strong>ARSENAL EMIRATES STADIUM</strong><p>Independent visitor information and enquiry website.</p></div>
+    <div><a href="#experiences">Experiences</a><a href="#booking">Enquiries</a><a href="#visitor-info">Visitor info</a></div>
+  </div>
+  <div class="footer-inner disclaimer">
+    This is an independent, unofficial visitor information website. It is not operated by, affiliated with, endorsed by, or an authorised agent of Arsenal Football Club or Emirates Stadium. Arsenal names and marks belong to their respective owners. This website does not sell or issue official admission tickets, confirm tour availability, or collect payments.
+  </div>
 </footer>
 
 <script>
-"use strict";
-
-// CLOUDFLARE PRODUCTION WORKER
-const WORKER_URL =
-"https://talantatickectstalanta-tickects.kfestus462.workers.dev";
-
-const TOTAL_SEATS = 10000;
-const SEATS_PER_PAGE = 200;
-
-const seatGrid = document.getElementById("seatGrid");
-const ticketType = document.getElementById("ticketType");
-const selectedSeatsInput = document.getElementById("selectedSeats");
-const seatSummary = document.getElementById("seatSummary");
-const totalSummary = document.getElementById("totalSummary");
-const bookingTotal = document.getElementById("bookingTotal");
-const result = document.getElementById("result");
-const bookingForm = document.getElementById("bookingForm");
-const submitButton = document.getElementById("submitButton");
-const previousPage = document.getElementById("previousPage");
-const nextPage = document.getElementById("nextPage");
-const pageInfo = document.getElementById("pageInfo");
-const seatLoading = document.getElementById("seatLoading");
-
-let currentPage = 1;
-let selectedSeats = [];
-let occupiedSeats = new Set();
-let loadingSeats = false;
-let bookingInProgress = false;
-
-// API CONNECTION
-async function apiRequest(path, options = {}) {
-  const response = await fetch(WORKER_URL + path, options);
-
-  let data;
-
-  try {
-    data = await response.json();
-  } catch {
-    throw new Error("Server returned an invalid response.");
-  }
-
-  if (!response.ok || data.success === false) {
-    throw new Error(data.message || "Request failed.");
-  }
-
-  return data;
-}
-
-// LOAD LIVE SEATS FROM CLOUDFLARE D1
-async function loadSeats() {
-  loadingSeats = true;
-  seatLoading.textContent = "Loading live seat availability...";
-  seatGrid.innerHTML = "";
-
-  try {
-    const data = await apiRequest("/api/seats");
-
-    occupiedSeats = new Set(
-      (data.occupiedSeats || []).map(Number)
-    );
-
-    seatLoading.textContent =
-      occupiedSeats.size + " occupied seats. " +
-      (TOTAL_SEATS - occupiedSeats.size) +
-      " seats currently available.";
-
-    // Remove any seats that have become unavailable
-    selectedSeats = selectedSeats.filter(
-      seat => !occupiedSeats.has(seat)
-    );
-
-    updateTotal();
-    renderSeats();
-
-  } catch (error) {
-    seatLoading.textContent =
-      "Could not connect to live seat availability. Please refresh.";
-
-    seatGrid.innerHTML = "";
-    result.textContent = error.message;
-
-  } finally {
-    loadingSeats = false;
-  }
-}
-
-// DISPLAY SEATS
-function renderSeats() {
-  seatGrid.innerHTML = "";
-
-  const start =
-    (currentPage - 1) * SEATS_PER_PAGE + 1;
-
-  const end = Math.min(
-    currentPage * SEATS_PER_PAGE,
-    TOTAL_SEATS
-  );
-
-  for (let i = start; i <= end; i++) {
-    const seat = document.createElement("button");
-
-    seat.type = "button";
-    seat.textContent = "S" + i;
-    seat.className = "seat";
-
-    if (occupiedSeats.has(i)) {
-      seat.classList.add("taken");
-      seat.disabled = true;
-      seat.title = "Unavailable";
-    } else if (selectedSeats.includes(i)) {
-      seat.classList.add("selected");
-      seat.title = "Selected";
-    }
-
-    if (!occupiedSeats.has(i)) {
-      seat.addEventListener("click", () => {
-        if (bookingInProgress) return;
-
-        if (selectedSeats.includes(i)) {
-          selectedSeats = selectedSeats.filter(
-            s => s !== i
-          );
-        } else {
-          if (selectedSeats.length >= 50) {
-            result.textContent =
-              "Maximum 50 seats per booking.";
-            return;
-          }
-
-          selectedSeats.push(i);
-        }
-
-        updateTotal();
-        renderSeats();
-      });
-    }
-
-    seatGrid.appendChild(seat);
-  }
-
-  pageInfo.textContent =
-    "Page " + currentPage + " of 50";
-
-  previousPage.disabled = currentPage === 1;
-  nextPage.disabled = end === TOTAL_SEATS;
-}
-
-previousPage.addEventListener("click", () => {
-  if (currentPage > 1) {
-    currentPage--;
-    renderSeats();
-  }
-});
-
-nextPage.addEventListener("click", () => {
-  if (currentPage < 50) {
-    currentPage++;
-    renderSeats();
-  }
-});
-
-// PRICE CALCULATION
-function updateTotal() {
-  const price =
-    ticketType.value === "VIP" ? 5000 : 2500;
-
-  const total = selectedSeats.length * price;
-
-  const names = selectedSeats
-    .slice()
-    .sort((a, b) => a - b)
-    .map(s => "S" + s)
-    .join(", ");
-
-  seatSummary.textContent =
-    "Selected seats: " + (names || "None");
-
-  totalSummary.textContent =
-    "Total: KSh " + total.toLocaleString("en-KE");
-
-  bookingTotal.textContent =
-    "Total: KSh " + total.toLocaleString("en-KE");
-
-  selectedSeatsInput.value = names;
-}
-
-ticketType.addEventListener("change", updateTotal);
-
-// WAIT BETWEEN STATUS CHECKS
-function delay(ms) {
-  return new Promise(resolve => setTimeout(resolve, ms));
-}
-
-// SHOW QR TICKETS AFTER CONFIRMED PAYMENT
-function displayTickets(bookingId, tickets) {
-  const section =
-    document.getElementById("ticketsSection");
-
-  const container =
-    document.getElementById("ticketsResult");
-
-  container.innerHTML = "";
-
-  if (!tickets || tickets.length === 0) {
-    return;
-  }
-
-  section.style.display = "block";
-
-  tickets.forEach(ticket => {
-    const card = document.createElement("div");
-    card.className = "ticket-card";
-
-    const heading = document.createElement("h3");
-    heading.textContent = "⚽ TALANTA TICKET";
-
-    const match = document.createElement("p");
-    match.textContent = "Bayern Munich vs Ajax";
-
-    const seat = document.createElement("p");
-    seat.textContent = "Seat: " + ticket.seat_number;
-
-    const reference = document.createElement("p");
-    reference.textContent = "Booking: " + bookingId;
-
-    const code = document.createElement("p");
-    code.textContent = "Ticket code: " + ticket.ticket_code;
-
-    const qr = document.createElement("div");
-    qr.className = "qr-code";
-
-    card.append(
-      heading,
-      match,
-      seat,
-      reference,
-      code,
-      qr
-    );
-
-    container.appendChild(card);
-
-    if (window.QRCode) {
-      new QRCode(qr, {
-        text: JSON.stringify({
-          bookingId: bookingId,
-          seat: ticket.seat_number,
-          ticketCode: ticket.ticket_code
-        }),
-        width: 150,
-        height: 150
-      });
-    } else {
-      qr.textContent = "QR library unavailable.";
-    }
-  });
-
-  section.scrollIntoView({behavior:"smooth"});
-}
-
-// CHECK PAYMENT STATUS
-async function checkBookingStatus(bookingId) {
-  result.textContent =
-    "M-Pesa prompt requested. Check your phone and enter your PIN. Waiting for confirmation...";
-
-  for (let attempt = 0; attempt < 24; attempt++) {
-    await delay(5000);
-
-    try {
-      const data = await apiRequest(
-        "/api/bookings/" + encodeURIComponent(bookingId)
-      );
-
-      if (data.booking.status === "PAID") {
-        result.textContent =
-          "PAYMENT CONFIRMED! Your Talanta booking is paid.";
-
-        displayTickets(
-          bookingId,
-          data.tickets || []
-        );
-
-        await loadSeats();
-        return;
-      }
-
-      if (data.booking.status === "FAILED") {
-        result.textContent =
-          "Payment was not completed. Booking reference: " +
-          bookingId;
-
-        await loadSeats();
-        return;
-      }
-
-    } catch (error) {
-      console.error("Payment status check:", error);
-    }
-  }
-
-  result.textContent =
-    "Payment confirmation is still pending. Do not pay again immediately. Your booking reference is " +
-    bookingId +
-    ". Contact Talanta Tickets if you have already entered your PIN.";
-}
-
-// BOOKING AND M-PESA PAYMENT
-bookingForm.addEventListener("submit", async function(e) {
+const dateInput=document.getElementById('visitDate');
+const today=new Date();
+dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+document.getElementById('enquiryForm').addEventListener('submit',function(e){
   e.preventDefault();
-
-  if (bookingInProgress) return;
-
-  if (loadingSeats) {
-    result.textContent =
-      "Please wait for seat availability to load.";
-    return;
-  }
-
-  if (!selectedSeats.length) {
-    result.textContent =
-      "Please select at least one seat.";
-    return;
-  }
-
-  if (!bookingForm.reportValidity()) return;
-
-  const customerName =
-    document.getElementById("customer").value.trim();
-
-  const phone =
-    document.getElementById("phone").value.trim();
-
-  bookingInProgress = true;
-  submitButton.disabled = true;
-
-  try {
-    // REFRESH LIVE SEAT AVAILABILITY
-    submitButton.textContent = "Checking seats...";
-
-    const latest = await apiRequest("/api/seats");
-
-    occupiedSeats = new Set(
-      (latest.occupiedSeats || []).map(Number)
-    );
-
-    if (
-      selectedSeats.some(s => occupiedSeats.has(s))
-    ) {
-      selectedSeats = selectedSeats.filter(
-        s => !occupiedSeats.has(s)
-      );
-
-      updateTotal();
-      renderSeats();
-
-      throw new Error(
-        "Some seats are no longer available. Please select again."
-      );
-    }
-
-    // SAVE BOOKING
-    submitButton.textContent = "Saving booking...";
-
-    const booking = await apiRequest(
-      "/api/bookings",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          customerName: customerName,
-          phone: phone,
-          seats: selectedSeats,
-          ticketType: ticketType.value
-        })
-      }
-    );
-
-    if (!booking.bookingId) {
-      throw new Error(
-        "Booking reference was not returned."
-      );
-    }
-
-    result.textContent =
-      "Booking saved. Reference: " +
-      booking.bookingId +
-      ". Requesting M-Pesa payment...";
-
-    // REQUEST LIVE M-PESA STK PUSH
-    submitButton.textContent = "Sending M-Pesa prompt...";
-
-    const payment = await apiRequest(
-      "/api/mpesa/stkpush",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          bookingId: booking.bookingId
-        })
-      }
-    );
-
-    if (!payment.success) {
-      throw new Error(
-        payment.message || "M-Pesa request failed."
-      );
-    }
-
-    // CLEAR SELECTION AFTER PAYMENT REQUEST ACCEPTED
-    selectedSeats = [];
-    updateTotal();
-    await loadSeats();
-
-    submitButton.textContent = "Waiting for payment...";
-
-    await checkBookingStatus(booking.bookingId);
-
-  } catch (error) {
-    result.textContent =
-      "Notice: " + error.message;
-
-    await loadSeats();
-
-  } finally {
-    bookingInProgress = false;
-    submitButton.disabled = false;
-    submitButton.textContent =
-      "Book and Pay with M-Pesa";
-  }
+  const counts={
+    Adult:Math.max(0,Number(document.getElementById('adult').value)||0),
+    Concession:Math.max(0,Number(document.getElementById('concession').value)||0),
+    Child:Math.max(0,Number(document.getElementById('child').value)||0),
+    Infant:Math.max(0,Number(document.getElementById('infant').value)||0)
+  };
+  const total=Object.values(counts).reduce((a,b)=>a+b,0);
+  if(total<1){alert('Please select at least one visitor.');return;}
+  const details={
+    date:dateInput.value,
+    experience:document.getElementById('experience').value,
+    visitors:counts,
+    name:document.getElementById('name').value.trim(),
+    email:document.getElementById('email').value.trim(),
+    message:document.getElementById('message').value.trim()
+  };
+  const body=[
+    'VISITOR ENQUIRY — NOT A CONFIRMED BOOKING',
+    'Preferred date: '+details.date,
+    'Experience: '+details.experience,
+    'Adult: '+counts.Adult,
+    'Concession: '+counts.Concession,
+    'Child: '+counts.Child,
+    'Infant: '+counts.Infant,
+    'Total visitors: '+total,
+    'Name: '+details.name,
+    'Email: '+details.email,
+    'Additional requests: '+(details.message||'None'),
+    '',
+    'Please confirm availability, prices and booking conditions with the official provider.'
+  ].join('\n');
+  const result=document.getElementById('result');
+  result.style.display='block';
+  result.textContent='Your enquiry summary is ready. Copy the details below and contact the official tour provider to confirm availability. This form has not booked or paid for tickets.';
+  const pre=document.createElement('pre');
+  pre.style.whiteSpace='pre-wrap';
+  pre.style.fontFamily='inherit';
+  pre.textContent=body;
+  result.appendChild(pre);
+  const copy=document.createElement('button');
+  copy.className='btn';
+  copy.type='button';
+  copy.textContent='COPY ENQUIRY DETAILS';
+  copy.onclick=()=>navigator.clipboard?.writeText(body).then(()=>copy.textContent='COPIED');
+  result.appendChild(copy);
 });
-
-// INITIALIZE WEBSITE
-updateTotal();
-loadSeats();
-
-// REFRESH AVAILABILITY PERIODICALLY
-setInterval(() => {
-  if (!bookingInProgress && !document.hidden) {
-    loadSeats();
-  }
-}, 30000);
-
 </script>
-
 </body>
 </html>
-
-
-
